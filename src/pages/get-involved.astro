@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import ContactForm from "../components/ContactForm";
+import PartnerLogoCarousel from "../components/PartnerLogoCarousel";
+import { getFAQ, getPartners } from "../lib/google-sheets";
+
+const faq = await getFAQ();
+const partners = await getPartners();
+---
+
+<BaseLayout title="Get Involved" description="Join San Antonio's peer recovery community. Contact us to collaborate and grow together.">
+  <Hero
+    title="You've Been Called to Do This Work."
+    accentWord="We Can Help."
+    variant="image"
+    subtitle="Whether you're a peer professional, organization leader, or community advocate — there's a place for you here."
+    backgroundImage="/images/heroes/get-involved-hero.jpg"
+    ctaText="Contact Us"
+    ctaHref="#contact"
+  />
+
+  <!-- Contact Form -->
+  <section id="contact" class="py-16 bg-cream">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-primary text-center mb-4">Get in Touch</h2>
+      <p class="text-gray-600 text-center mb-8">
+        Tell us about yourself and how we can collaborate.
+      </p>
+      <div class="bg-white rounded-xl shadow-md p-8">
+        <ContactForm
+          client:load
+          formName="get-involved"
+          fields={[
+            { name: "fullName", label: "Full Name", type: "text", required: true },
+            { name: "email", label: "Email", type: "email", required: true },
+            { name: "organization", label: "Organization (optional)", type: "text" },
+            { name: "message", label: "Message", type: "textarea", required: true },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Logos -->
+  <section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-center text-lg font-semibold text-primary mb-2">
+        In Collaboration With Agencies Making an Impact in San Antonio
+      </h2>
+      <p class="text-center text-gray-500 text-sm mb-8">Our growing network of partner organizations</p>
+      <PartnerLogoCarousel partners={partners} client:load />
+    </div>
+  </section>
+
+  <!-- Value Propositions -->
+  <section class="py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {[
+          {
+            title: "Community",
+            description: "Connection and collaboration opportunities with peer professionals across San Antonio.",
+            icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z",
+          },
+          {
+            title: "Expansion",
+            description: "Networking and outreach to grow your organization's reach and impact.",
+            icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6",
+          },
+          {
+            title: "Resources",
+            description: "Together, we can advocate for the local resources necessary to enhance our collective work.",
+            icon: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10",
+          },
+          {
+            title: "Education",
+            description: "Raising community awareness about the value of peer-driven recovery work.",
+            icon: "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253",
+          },
+        ].map((item) => (
+          <div class="text-center p-6">
+            <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="h-7 w-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={item.icon} />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-primary mb-2">{item.title}</h3>
+            <p class="text-gray-600 text-sm">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  {faq.length > 0 && (
+    <section class="py-16 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-primary text-center mb-12">Frequently Asked Questions</h2>
+        <FAQAccordion items={faq} />
+      </div>
+    </section>
+  )}
+</BaseLayout>

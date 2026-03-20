@@ -1,0 +1,45 @@
+---
+import type { EventItem } from "../lib/google-sheets";
+
+interface Props {
+  event: EventItem;
+}
+
+const { event } = Astro.props;
+---
+
+<div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-accent">
+  <div class="flex items-start justify-between mb-3">
+    <h3 class="text-xl font-semibold text-primary">{event.title}</h3>
+    <span class="text-xs font-medium bg-accent/20 text-accent-dark px-2 py-1 rounded-full whitespace-nowrap ml-3">
+      {event.frequency}
+    </span>
+  </div>
+  <p class="text-gray-600 mb-4">{event.description}</p>
+  <div class="text-sm text-gray-500 space-y-1">
+    {event.datetime && <p><strong>When:</strong> {event.datetime}</p>}
+    {event.location && <p><strong>Where:</strong> {event.location}</p>}
+  </div>
+  <div class="mt-4 flex gap-3">
+    {event.zoom_link && (
+      <a
+        href={event.zoom_link}
+        target="_blank"
+        rel="noopener"
+        class="inline-block bg-primary hover:bg-primary-dark text-white text-sm font-medium px-4 py-2 rounded-full transition-colors"
+      >
+        Join Zoom
+      </a>
+    )}
+    {event.map_embed_url && (
+      <a
+        href={event.map_embed_url}
+        target="_blank"
+        rel="noopener"
+        class="inline-block border border-primary text-primary hover:bg-primary hover:text-white text-sm font-medium px-4 py-2 rounded-full transition-colors"
+      >
+        View Map
+      </a>
+    )}
+  </div>
+</div>

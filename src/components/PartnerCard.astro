@@ -1,0 +1,48 @@
+---
+import type { Partner } from "../lib/google-sheets";
+import { formatPhone, phoneHref } from "../lib/format-phone";
+
+interface Props {
+  partner: Partner;
+}
+
+const { partner } = Astro.props;
+---
+
+<div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow p-6 flex flex-col">
+  {partner.logo_filename && (
+    <img
+      src={`/images/partners/${partner.logo_filename}`}
+      alt={partner.name}
+      class="h-16 w-auto object-contain mb-4 self-center"
+      loading="lazy"
+    />
+  )}
+  <h3 class="text-lg font-semibold text-primary mb-2">{partner.name}</h3>
+  {partner.description && (
+    <p class="text-gray-600 text-sm mb-4 flex-1">{partner.description}</p>
+  )}
+  <div class="text-sm text-gray-500 space-y-1 mt-auto">
+    {partner.address && <p>{partner.address}</p>}
+    {partner.phone && (
+      <p>
+        <a href={phoneHref(partner.phone)} class="hover:text-accent">{formatPhone(partner.phone)}</a>
+      </p>
+    )}
+    {partner.email && (
+      <p>
+        <a href={`mailto:${partner.email}`} class="hover:text-accent">{partner.email}</a>
+      </p>
+    )}
+    {partner.website && (
+      <a
+        href={partner.website}
+        target="_blank"
+        rel="noopener"
+        class="inline-block mt-3 text-primary hover:text-accent-dark font-medium text-sm"
+      >
+        Get Involved &rarr;
+      </a>
+    )}
+  </div>
+</div>

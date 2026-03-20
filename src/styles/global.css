@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary: dark teal from the original site */
+  --color-primary: #1a3c34;
+  --color-primary-dark: #142e28;
+  --color-primary-light: #2a5c50;
+
+  /* Accent: mint/teal highlight */
+  --color-accent: #5bbaa7;
+  --color-accent-light: #78C8BA;
+  --color-accent-dark: #4a9e8d;
+
+  /* Warm cream background */
+  --color-cream: #faf5f0;
+  --color-cream-dark: #f0e8df;
+
+  /* Neutrals */
+  --color-dark: #1a1a2e;
+  --color-gray-light: #f8f9fa;
+
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #333;
+}
+
+/* Leaflet map container fix */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}

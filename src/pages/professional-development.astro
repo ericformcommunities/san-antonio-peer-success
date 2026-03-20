@@ -1,0 +1,354 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TestimonialCard from "../components/TestimonialCard.astro";
+import ContactForm from "../components/ContactForm";
+import { getTestimonials } from "../lib/google-sheets";
+
+const testimonials = await getTestimonials();
+const pageTestimonials = testimonials.filter((t) => t.page === "professional-development" || t.page === "");
+---
+
+<BaseLayout title="Professional Development" description="POWER workshops for experienced peer leaders to expand skills and impact.">
+
+  <!-- Split Hero: teal left + photo right -->
+  <section class="relative overflow-hidden">
+    <div class="grid lg:grid-cols-2 min-h-[480px]">
+      <!-- Teal panel -->
+      <div class="bg-primary flex items-center justify-center p-12 lg:p-16">
+        <div class="max-w-lg text-center lg:text-left">
+          <h1 class="text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
+            Professional Development for Peer Leaders
+          </h1>
+          <p class="text-white/70 text-lg">
+            Through POWER workshops, we support experienced Peer leaders in growing
+            thoughtful, resilient, people-first organizations.
+          </p>
+        </div>
+      </div>
+      <!-- Photo -->
+      <div class="hidden lg:block">
+        <img
+          src="/images/heroes/pro-dev-hero.jpg"
+          alt="Peer leaders collaborating in a workshop"
+          class="w-full h-full object-cover"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Four Pillars — two-column: text left, visual cards right -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+        <!-- Left: intro + bullet list -->
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-primary leading-tight mb-2">
+            Are You an Organization Ready, to Lead with More
+            <span class="text-accent">Clarity, Courage, and Impact?</span>
+          </h2>
+          <div class="mt-8 space-y-6">
+            {[
+              {
+                title: "Mindset",
+                desc: "How we interpret and respond to the world across eight critical domains.",
+                detail: "Your mindset shapes how you lead, make decisions, and build culture.",
+              },
+              {
+                title: "Resilience",
+                desc: "The confidence to persevere and the courage to quit when necessary.",
+                detail: "Learn when to commit, when to pivot, and how to build staying power in your team.",
+              },
+              {
+                title: "Relationships",
+                desc: "Intentional, mutual relationships that fuel organizational growth.",
+                detail: "Cultivate partnerships that elevate your mission and strengthen your impact.",
+              },
+              {
+                title: "Culture & Structure",
+                desc: "Designing organizations for clarity, cohesion, and meaningful outcomes.",
+                detail: "Build a culture and structure that drive sustainable success and strategic alignment.",
+              },
+            ].map((pillar) => (
+              <div class="flex items-start gap-3">
+                <span class="text-accent text-lg mt-1">&#9679;</span>
+                <div>
+                  <h3 class="font-bold text-primary">{pillar.title}</h3>
+                  <p class="text-gray-600 text-sm">{pillar.desc}</p>
+                  <p class="text-gray-500 text-sm">&rarr; {pillar.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right: visual pillar cards (2x2 grid) -->
+        <div class="grid grid-cols-2 gap-4">
+          <!-- Mindset -->
+          <div class="bg-accent-light/20 rounded-2xl p-6 text-center">
+            <span class="inline-block border border-accent text-accent text-sm font-semibold px-4 py-1 rounded-full mb-3">Mindset</span>
+            <p class="text-primary font-bold text-lg leading-snug mb-4">
+              How we interpret and respond to the world across eight critical domains.
+            </p>
+            <div class="flex justify-center mb-3">
+              <svg class="w-16 h-16 text-primary/60" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <p class="text-gray-600 text-sm">Your mindset shapes how you lead, make decisions, and build culture.</p>
+          </div>
+
+          <!-- Resilience -->
+          <div class="bg-primary rounded-2xl p-6 text-center text-white">
+            <span class="inline-block border border-accent text-accent text-sm font-semibold px-4 py-1 rounded-full mb-3">Resilience</span>
+            <p class="font-bold text-lg leading-snug mb-4">
+              The confidence to persevere and the courage to quit when necessary.
+            </p>
+            <div class="flex justify-center mb-3">
+              <svg class="w-16 h-16 text-accent-light" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+            </div>
+            <p class="text-white/70 text-sm">Learn when to commit, when to pivot, and how to build staying power in your team.</p>
+          </div>
+
+          <!-- Culture & Structure -->
+          <div class="bg-primary rounded-2xl p-6 text-center text-white">
+            <span class="inline-block border border-accent text-accent text-sm font-semibold px-4 py-1 rounded-full mb-3">Culture & Structure</span>
+            <p class="font-bold text-lg leading-snug mb-4">
+              Designing organizations for clarity, cohesion, and meaningful outcomes
+            </p>
+            <div class="flex justify-center mb-3">
+              <svg class="w-16 h-16 text-accent-light" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+            </div>
+            <p class="text-white/70 text-sm">Build a culture and structure that drive sustainable success and strategic alignment.</p>
+          </div>
+
+          <!-- Relationships -->
+          <div class="bg-accent-light/20 rounded-2xl p-6 text-center">
+            <span class="inline-block border border-accent text-accent text-sm font-semibold px-4 py-1 rounded-full mb-3">Relationships</span>
+            <p class="text-primary font-bold text-lg leading-snug mb-4">
+              Intentional, mutual relationships that fuel organizational growth.
+            </p>
+            <div class="flex justify-center mb-3">
+              <svg class="w-16 h-16 text-primary/60" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <p class="text-gray-600 text-sm">Cultivate partnerships that elevate your mission and strengthen your impact.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About the Program — centered photo + text -->
+  <section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold text-primary mb-2">
+        About <span class="text-accent">the program</span>
+      </h2>
+      <img
+        src="/images/general/co-working-people-working-together-1-1.jpg"
+        alt="POWER workshop participants"
+        class="w-full rounded-2xl object-cover max-h-[400px] mt-8 mb-8 shadow-lg"
+        loading="lazy"
+      />
+      <p class="text-gray-600 leading-relaxed mb-4">
+        POWER stands for "Peer Organization Workforce Expansion and Recovery". These workshops are designed
+        for senior Peer leaders — like Program Directors or Executive Directors — who are shaping the future
+        of their organizations.
+      </p>
+      <p class="text-gray-600 leading-relaxed">
+        The experience is grounded in self-reflection and group connection, allowing for growth in a safe,
+        supportive space.
+      </p>
+    </div>
+  </section>
+
+  <!-- Why POWER — two-column with photo -->
+  <section class="py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Photo -->
+        <img
+          src="/images/general/authentic-small-youthful-marketing-agency-1.jpg"
+          alt="Workshop discussion"
+          class="rounded-2xl object-cover w-full h-[400px] shadow-lg"
+          loading="lazy"
+        />
+        <!-- Text -->
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-primary leading-tight mb-6">
+            Why <span class="text-accent">POWER?</span>
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            Peer work can feel isolating. POWER creates a space where leaders from different
+            organizations come together to learn from each other, build lasting relationships,
+            and strengthen the recovery workforce across San Antonio.
+          </p>
+          <p class="text-gray-600 leading-relaxed">
+            It's not a traditional training — it's a guided experience built around the
+            real challenges you face every day. Walk away with new tools, deeper
+            connection and a bigger network of community partners.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What to Expect — two-column: photo left, icon list right -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Photo -->
+        <img
+          src="/images/general/co-working-people-working-together-2-1.jpg"
+          alt="Collaborative workshop session"
+          class="rounded-2xl object-cover w-full h-[380px] shadow-lg"
+          loading="lazy"
+        />
+        <!-- Icon list -->
+        <div class="space-y-8">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-primary">Approximately 4 hours per session</h3>
+              <p class="text-gray-500 text-sm">In-person Friday sessions with your cohort</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-primary">Small, cohort-based group</h3>
+              <p class="text-gray-500 text-sm">Intimate setting for deeper connection and trust</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-primary">Conversation-driven and self-reflective</h3>
+              <p class="text-gray-500 text-sm">No lectures — real discussions about real challenges</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Cost callout -->
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-primary rounded-2xl p-10 text-center">
+        <div class="flex justify-center mb-4">
+          <svg class="w-12 h-12 text-accent-light" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.94s4.18 1.36 4.18 3.85c0 1.89-1.44 2.93-3.12 3.19z"/></svg>
+        </div>
+        <h2 class="text-3xl font-bold text-white mb-2">
+          Program <span class="text-accent-light">Cost</span>
+        </h2>
+        <p class="text-white/70">
+          We believe in investing in the leaders of tomorrow. Program pricing is available upon request,
+          with scholarships available for eligible participants.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POWER Hour — two-column: text left, photo right -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Text -->
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-primary leading-tight mb-6">
+            POWER <span class="text-accent">Hour</span>
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            POWER Hour is a 60-minute, monthly conversation space for graduates of the POWER workshop.
+            Inspired by the workshop itself, these sessions feature prompts that spark real, thoughtful
+            conversations.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            Open to any POWER alumni.
+          </p>
+          <a
+            href="/networking"
+            class="inline-block bg-primary hover:bg-primary-dark text-white font-semibold px-8 py-3.5 rounded-full transition-colors"
+          >
+            RSVP
+          </a>
+        </div>
+        <!-- Photo -->
+        <img
+          src="/images/general/co-working-people-working-together-4-1-1.jpg"
+          alt="POWER Hour conversation"
+          class="rounded-2xl object-cover w-full h-[380px] shadow-lg"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  {pageTestimonials.length > 0 && (
+    <section class="py-16 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-primary text-center mb-12">What Participants Say</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          {pageTestimonials.map((t) => (
+            <TestimonialCard testimonial={t} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Registration Form — split: photo left, form right -->
+  <section class="py-0">
+    <div class="grid lg:grid-cols-2 min-h-[600px]">
+      <!-- Photo -->
+      <div class="hidden lg:block">
+        <img
+          src="/images/general/business-people-office-break-1.jpg"
+          alt="Peers networking"
+          class="w-full h-full object-cover"
+          loading="lazy"
+        />
+      </div>
+      <!-- Form -->
+      <div class="bg-primary flex items-center justify-center p-10 lg:p-16">
+        <div class="w-full max-w-md">
+          <h2 class="text-3xl font-bold text-white mb-2">Register for POWER</h2>
+          <p class="text-white/60 mb-8">
+            Next cohort starting soon. Sign up to be notified.
+          </p>
+          <div class="bg-white rounded-2xl shadow-lg p-8">
+            <ContactForm
+              client:load
+              formName="power-registration"
+              fields={[
+                { name: "fullName", label: "Full Name", type: "text", required: true },
+                { name: "email", label: "Email", type: "email", required: true },
+                { name: "phone", label: "Phone", type: "tel" },
+                { name: "organization", label: "Organization you represent", type: "text" },
+                {
+                  name: "howHeard",
+                  label: "How did you hear about POWER?",
+                  type: "select",
+                  options: ["A peer or colleague", "Social media", "Our website", "A partner organization", "Other"],
+                },
+                { name: "motivation", label: "Why do you want to attend POWER?", type: "textarea" },
+              ]}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,249 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactForm from "../components/ContactForm";
+import { getPROSEServices } from "../lib/google-sheets";
+
+const proseServices = await getPROSEServices();
+---
+
+<BaseLayout title="Organizational Development" description="PROSE provides organizational development support for peer-led teams in San Antonio.">
+
+  <!-- Split Hero: teal left + photo right -->
+  <section class="relative overflow-hidden">
+    <div class="grid lg:grid-cols-2 min-h-[480px]">
+      <div class="bg-primary flex items-center justify-center p-12 lg:p-16">
+        <div class="max-w-lg text-center lg:text-left">
+          <h1 class="text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
+            Organisational Development for Peer-Led Teams
+          </h1>
+          <p class="text-white/70 text-lg">
+            Through the PROSE program, we support Peer and Recovery Organizations to grow
+            their capacity, tell their story, and make a bigger impact.
+          </p>
+        </div>
+      </div>
+      <div class="hidden lg:block">
+        <img
+          src="/images/heroes/org-dev-hero.jpg"
+          alt="Peer professionals collaborating"
+          class="w-full h-full object-cover"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- What is PROSE — two-column: photo left, text right -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <img
+          src="/images/general/co-working-people-working-together-3-1.jpg"
+          alt="Team collaboration"
+          class="rounded-2xl object-cover w-full h-[400px] shadow-lg"
+          loading="lazy"
+        />
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-primary leading-tight mb-6">
+            What is <span class="text-accent">PROSE?</span>
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Peer and Recovery Organizations don't always have the resources they need to
+            maximize their impact. PROSE — Peer & Recovery Organization Support and Expansion —
+            provides tailored consulting and hands-on support.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            As part of San Antonio Peer Success, your organization may be eligible for consulting
+            support through Form Communities' PROSE program.
+          </p>
+          <a
+            href="https://prose.formcommunities.org"
+            target="_blank"
+            rel="noopener"
+            class="inline-block bg-primary hover:bg-primary-dark text-white font-semibold px-8 py-3.5 rounded-full transition-colors"
+          >
+            Visit the PROSE Website
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Can Support You — two-column: text left, service cards right -->
+  <section class="py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+        <!-- Left: heading -->
+        <div class="lg:sticky lg:top-28">
+          <h2 class="text-4xl md:text-5xl font-bold text-primary leading-tight mb-6">
+            How We Can <span class="text-accent">Support You</span>
+          </h2>
+          <p class="text-gray-600 leading-relaxed">
+            We offer a range of consulting services tailored to the unique needs of
+            Peer-led organizations. Here are some of the ways we can help.
+          </p>
+        </div>
+
+        <!-- Right: service cards (from Google Sheets or fallback) -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          {proseServices.length > 0 ? (
+            proseServices.map((service, i) => (
+              <div class:list={[
+                "rounded-2xl p-6 text-center",
+                i % 3 === 0 ? "bg-accent-light/20" : i % 3 === 1 ? "bg-primary text-white" : "bg-accent-light/20",
+              ]}>
+                {service.icon && <div class="text-3xl mb-3">{service.icon}</div>}
+                <h3 class:list={[
+                  "font-bold text-lg mb-2",
+                  i % 3 === 1 ? "text-white" : "text-primary",
+                ]}>{service.title}</h3>
+                <p class:list={[
+                  "text-sm",
+                  i % 3 === 1 ? "text-white/70" : "text-gray-600",
+                ]}>{service.description}</p>
+              </div>
+            ))
+          ) : (
+            /* Fallback static cards if sheet not connected */
+            <>
+              <div class="bg-accent-light/20 rounded-2xl p-6 text-center">
+                <h3 class="font-bold text-lg text-primary mb-2">Planning & Prioritisation</h3>
+                <svg class="w-12 h-12 text-primary/60 mx-auto my-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+                <p class="text-gray-600 text-sm">We'll help you think through your goals, opportunities, and timelines.</p>
+              </div>
+              <div class="bg-primary rounded-2xl p-6 text-center text-white">
+                <h3 class="font-bold text-lg mb-2">Program Design & Model Fidelity</h3>
+                <svg class="w-12 h-12 text-accent-light mx-auto my-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                <p class="text-white/70 text-sm">Support for refining your program and presenting it to funders, boards, or stakeholders.</p>
+              </div>
+              <div class="bg-primary rounded-2xl p-6 text-center text-white">
+                <h3 class="font-bold text-lg mb-2">Marketing, Branding & Multimedia</h3>
+                <svg class="w-12 h-12 text-accent-light mx-auto my-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                <p class="text-white/70 text-sm">Help telling your story through branding, content, and digital media.</p>
+              </div>
+              <div class="bg-accent-light/20 rounded-2xl p-6 text-center">
+                <h3 class="font-bold text-lg text-primary mb-2">Technology & Digital Tools</h3>
+                <svg class="w-12 h-12 text-primary/60 mx-auto my-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                <p class="text-gray-600 text-sm">Websites, databases, and digital infrastructure to modernize your operations.</p>
+              </div>
+              <div class="bg-accent-light/20 rounded-2xl p-6 text-center">
+                <h3 class="font-bold text-lg text-primary mb-2">Data & Impact Measurement</h3>
+                <svg class="w-12 h-12 text-primary/60 mx-auto my-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                <p class="text-gray-600 text-sm">Tools and coaching to help you measure your impact easily and affordably.</p>
+              </div>
+              <div class="bg-primary rounded-2xl p-6 text-center text-white">
+                <h3 class="font-bold text-lg mb-2">Connection & Referral</h3>
+                <svg class="w-12 h-12 text-accent-light mx-auto my-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                <p class="text-white/70 text-sm">If we can't help directly, we'll connect you to someone who can.</p>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flexible Approach — two-column: photo left, icon list right -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <img
+          src="/images/general/Untitled-design-1-1-1.jpg"
+          alt="Professional smiling"
+          class="rounded-2xl object-cover w-full h-[450px] shadow-lg"
+          loading="lazy"
+        />
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-primary leading-tight mb-8">
+            A Flexible, <span class="text-accent">Accessible Approach</span>
+          </h2>
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-primary">Services may be offered at no cost depending on availability</h3>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-primary">POWER graduates and current partners receive priority</h3>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-primary">If we can't help, we'll try to connect you to someone who can</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form — split: photo+text left, form right -->
+  <section class="py-0">
+    <div class="grid lg:grid-cols-2 min-h-[650px]">
+      <!-- Photo with overlay text -->
+      <div class="relative">
+        <img
+          src="/images/general/co-working-people-working-together-1-1.jpg"
+          alt="People working together"
+          class="w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-primary/60 flex items-end p-10 lg:p-16">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+              Let's Talk About What You Need
+            </h2>
+            <p class="text-white/70">
+              Our team has been operating recovery programs for over 20 years. Whether
+              you're looking for planning help, support with a new model, or just someone
+              to think through ideas with, we're here for you.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- Form -->
+      <div class="bg-primary flex items-center justify-center p-10 lg:p-16">
+        <div class="w-full max-w-md">
+          <h3 class="text-2xl font-bold text-white mb-2">
+            Fill out the interest form below, and we'll be in touch with next steps.
+          </h3>
+          <div class="bg-white rounded-2xl shadow-lg p-8 mt-6">
+            <ContactForm
+              client:load
+              formName="prose-contact"
+              fields={[
+                { name: "fullName", label: "Full Name", type: "text", required: true },
+                { name: "email", label: "Email", type: "email", required: true },
+                { name: "phone", label: "Phone Number", type: "tel" },
+                { name: "challenge", label: "Description of your current challenge or goal", type: "textarea", required: true },
+                {
+                  name: "contactMethod",
+                  label: "Best way to reach you (phone, email, either)",
+                  type: "select",
+                  options: ["Email", "Phone", "Either"],
+                },
+              ]}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

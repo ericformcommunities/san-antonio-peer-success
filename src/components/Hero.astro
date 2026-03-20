@@ -1,0 +1,93 @@
+---
+interface Props {
+  title: string;
+  accentWord?: string;
+  subtitle?: string;
+  backgroundImage?: string;
+  ctaText?: string;
+  ctaHref?: string;
+  variant?: "light" | "dark" | "image";
+}
+
+const {
+  title,
+  accentWord,
+  subtitle,
+  backgroundImage,
+  ctaText,
+  ctaHref,
+  variant = "light",
+} = Astro.props;
+
+const isLight = variant === "light";
+const isImage = variant === "image";
+---
+
+<section
+  class:list={[
+    "relative overflow-hidden",
+    isLight && "bg-cream py-20 md:py-28",
+    isImage && "py-24 md:py-32",
+    variant === "dark" && "bg-primary text-white py-24 md:py-32",
+  ]}
+>
+  {backgroundImage && isImage && (
+    <div
+      class="absolute inset-0 bg-cover bg-center"
+      style={`background-image: url('${backgroundImage}')`}
+    >
+      <div class="absolute inset-0 bg-primary/70"></div>
+    </div>
+  )}
+
+  <div class:list={[
+    "relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    isLight ? "text-center" : "text-center",
+  ]}>
+    <h1 class:list={[
+      "font-bold mb-6 leading-tight",
+      isLight ? "text-5xl md:text-6xl lg:text-7xl text-primary" : "text-4xl md:text-5xl text-white",
+    ]}>
+      {title}
+      {accentWord && (
+        <span class:list={[
+          isLight ? "text-accent" : "text-accent-light",
+        ]}> {accentWord}</span>
+      )}
+    </h1>
+
+    {subtitle && (
+      <p class:list={[
+        "text-lg md:text-xl max-w-3xl mx-auto mb-8",
+        isLight ? "text-gray-600" : "text-gray-200",
+      ]}>
+        {subtitle}
+      </p>
+    )}
+
+    {ctaText && ctaHref && (
+      <a
+        href={ctaHref}
+        class:list={[
+          "inline-block font-semibold px-8 py-3.5 rounded-full transition-colors",
+          isLight
+            ? "bg-accent text-white hover:bg-accent-dark"
+            : "bg-white text-primary hover:bg-cream",
+        ]}
+      >
+        {ctaText}
+      </a>
+    )}
+  </div>
+
+  {backgroundImage && isLight && (
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+      <img
+        src={backgroundImage}
+        alt=""
+        class="w-full rounded-2xl shadow-lg object-cover max-h-[500px]"
+        loading="eager"
+      />
+    </div>
+  )}
+</section>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import PartnerCard from "../components/PartnerCard.astro";
+import ServiceMap from "../components/ServiceMap";
+import { getPartners } from "../lib/google-sheets";
+
+const partners = await getPartners();
+---
+
+<BaseLayout title="Our Partners" description="Meet the partner organizations driving recovery across San Antonio.">
+  <Hero
+    title="Stronger Together: Partnerships That Drive"
+    accentWord="Recovery"
+    variant="image"
+    subtitle="Meet the organizations that make up our growing network of peer-led recovery services in San Antonio."
+    backgroundImage="/images/heroes/partners-hero.png"
+  />
+
+  <!-- Partner Cards -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {partners.map((partner) => (
+          <PartnerCard partner={partner} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Map -->
+  <section class="py-16 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-primary text-center mb-8">Partner Locations</h2>
+      <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      />
+      <ServiceMap
+        client:only="react"
+        partners={partners}
+      />
+    </div>
+  </section>
+</BaseLayout>

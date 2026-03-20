@@ -1,0 +1,92 @@
+---
+const navLinks = [
+  { href: "/networking", label: "Networking" },
+  { href: "/organizational-development", label: "Organizational Development" },
+  { href: "/professional-development", label: "Professional Development" },
+  { href: "/resources", label: "Resources" },
+  { href: "/get-involved", label: "Get Involved" },
+];
+
+const ctaLink = { href: "/our-partners", label: "Our Partners" };
+const currentPath = Astro.url.pathname;
+---
+
+<header class="bg-white sticky top-0 z-50 border-b border-gray-100">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href="/" class="flex-shrink-0">
+        <img
+          src="/images/general/San-Antonio-Peer-Success-Horizontal.png"
+          alt="San Antonio Peer Success"
+          class="h-12 w-auto"
+        />
+      </a>
+
+      <!-- Desktop nav -->
+      <div class="hidden lg:flex lg:items-center lg:gap-7">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "text-sm font-medium transition-colors hover:text-accent-dark",
+              currentPath.startsWith(link.href) ? "text-primary font-semibold" : "text-primary",
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+        <!-- CTA pill button -->
+        <a
+          href={ctaLink.href}
+          class:list={[
+            "text-sm font-semibold px-5 py-2.5 rounded-full transition-colors",
+            currentPath.startsWith(ctaLink.href)
+              ? "bg-primary text-white"
+              : "bg-accent text-white hover:bg-accent-dark",
+          ]}
+        >
+          {ctaLink.label}
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button
+        id="mobile-menu-btn"
+        class="lg:hidden p-2 rounded-md text-primary hover:bg-cream"
+        aria-label="Toggle menu"
+      >
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobile-menu" class="hidden lg:hidden pb-4">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            "block py-2.5 text-sm font-medium transition-colors hover:text-accent-dark",
+            currentPath.startsWith(link.href) ? "text-primary font-semibold" : "text-primary",
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href={ctaLink.href}
+        class="inline-block mt-2 text-sm font-semibold px-5 py-2.5 rounded-full bg-accent text-white hover:bg-accent-dark transition-colors"
+      >
+        {ctaLink.label}
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  btn?.addEventListener("click", () => menu?.classList.toggle("hidden"));
+</script>

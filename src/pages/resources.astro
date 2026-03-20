@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import ServiceMap from "../components/ServiceMap";
+import { getServices } from "../lib/google-sheets";
+
+const services = await getServices();
+const categories = [...new Set(services.map((s) => s.category).filter(Boolean))];
+---
+
+<BaseLayout title="Resources" description="Mental and behavioral health resources across San Antonio — interactive map and directory.">
+  <Hero
+    title="Mental and Behavioral Health"
+    accentWord="Resources"
+    variant="image"
+    subtitle="Find mental health, substance abuse, reentry, and hospital services across San Antonio with our interactive directory."
+    backgroundImage="/images/heroes/resources-hero.jpg"
+  />
+
+  <!-- Map & Directory -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      />
+      <ServiceMap
+        client:only="react"
+        services={services}
+        categories={categories}
+      />
+    </div>
+  </section>
+</BaseLayout>

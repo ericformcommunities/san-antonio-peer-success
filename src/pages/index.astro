@@ -1,0 +1,250 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import PartnerLogoCarousel from "../components/PartnerLogoCarousel";
+import { getPartners } from "../lib/google-sheets";
+
+const partners = await getPartners();
+---
+
+<BaseLayout title="Home" description="Transforming lives through collaboration in San Antonio's peer recovery community.">
+  <!-- Hero — full-width background image with overlay -->
+  <Hero
+    title="Transforming lives through"
+    accentWord="collaboration"
+    variant="image"
+    backgroundImage="/images/heroes/Hero.png"
+    subtitle="Let's strengthen our communities by working together."
+    ctaText="Get Involved"
+    ctaHref="/get-involved"
+  />
+
+  <!-- Partner Logos -->
+  <section class="py-10 bg-white border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-gray-400">In Collaboration With</p>
+        <a href="/our-partners" class="text-sm font-semibold text-accent hover:text-accent-dark rounded-full border border-accent px-5 py-2 transition-colors hover:bg-accent hover:text-white">
+          Our Partners
+        </a>
+      </div>
+      <PartnerLogoCarousel partners={partners} client:load />
+    </div>
+  </section>
+
+  <!-- Full-width community photo -->
+  <section>
+    <img
+      src="/images/general/Collage-28-1024x819.png"
+      alt="San Antonio Peer Success community members"
+      class="w-full object-cover max-h-[500px]"
+      loading="lazy"
+    />
+  </section>
+
+  <!-- Connect With Local Experts — two-column layout -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Text -->
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-primary leading-tight mb-6">
+            Connect With Local Experts Who Have <span class="text-accent">"Been There"</span>
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Many of us are working on our recovery, or our transition back into the community,
+            and San Antonio is full of great organizations that support us.
+          </p>
+          <p class="text-gray-600 leading-relaxed">
+            San Antonio Peer Success is a collaborative effort designed to bring together
+            people that are using their personal lived experiences to make an impact
+            on the lives of others by providing access to each other, and to resources.
+          </p>
+        </div>
+        <!-- Photo grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <img src="/images/general/IMG_9382_3-scaled-qxwvn1rz8b37ettxp06xz5um30j1dlw8dn8i16i968.jpg" alt="Community event" class="rounded-xl object-cover w-full h-48" loading="lazy" />
+          <img src="/images/general/IMG_9390_3-scaled-qxww64w0077p2gn0djgqefak8wrif69s5f0vfuwh0o.jpg" alt="Community members" class="rounded-xl object-cover w-full h-48" loading="lazy" />
+          <img src="/images/general/co-working-people-working-together-3-1.jpg" alt="People working together" class="rounded-xl object-cover w-full h-48 col-span-2" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission — two-column with photo -->
+  <section class="py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Photo -->
+        <img
+          src="/images/general/image_50728961-1-2048x1536.jpg"
+          alt="San Antonio Peer Success community gathering"
+          class="rounded-2xl object-cover w-full h-[450px] shadow-lg"
+          loading="lazy"
+        />
+        <!-- Text -->
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-primary leading-tight mb-2">
+            Our <span class="text-accent">Vision</span>
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-10">
+            A better, stronger, and more-connected community of organizations, and hope
+            for the individuals that need their support, all driven by professionals
+            with their own personal lived experience of recovery or community re-entry.
+          </p>
+
+          <h2 class="text-4xl md:text-5xl font-bold text-primary leading-tight mb-2">
+            Our <span class="text-accent">Mission</span>
+          </h2>
+          <p class="text-gray-600 leading-relaxed">
+            To remove the barriers between great people and the impact they're trying
+            to make in San Antonio. Whether you're a nonprofit leader, peer professional,
+            or advocate, San Antonio Peer Success is here to help you grow, connect, and
+            make a lasting difference.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Support Peer Leaders — teal cards with photos -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-4xl md:text-5xl font-bold text-primary">
+          How We Support <span class="text-accent">Peer Leaders</span>
+        </h2>
+        <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+          Whether you're growing as a leader, growing your organization, or simply
+          looking for other Peers — you're in the right place.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- POWER -->
+        <div class="bg-primary rounded-2xl overflow-hidden shadow-lg group">
+          <img
+            src="/images/general/authentic-small-youthful-marketing-agency-1-1.jpg"
+            alt="POWER workshop session"
+            class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+          />
+          <div class="p-6 text-center">
+            <span class="inline-block border border-accent text-accent text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
+              POWER Workshops for Peer Leaders
+            </span>
+            <p class="text-white/80 text-sm mb-5">
+              Small-group, in-person workshops designed for senior Peers to grow their
+              leadership through self-reflection and connection.
+            </p>
+            <a href="/professional-development" class="inline-block border border-white/40 text-white text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-white hover:text-primary transition-colors">
+              Professional Development
+            </a>
+          </div>
+        </div>
+
+        <!-- PROSE -->
+        <div class="bg-primary rounded-2xl overflow-hidden shadow-lg group">
+          <img
+            src="/images/general/co-working-people-working-together-2-1.jpg"
+            alt="Consulting session"
+            class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+          />
+          <div class="p-6 text-center">
+            <span class="inline-block border border-accent text-accent text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
+              Consulting & Support through PROSE
+            </span>
+            <p class="text-white/80 text-sm mb-5">
+              We help Peer-led organizations grow stronger through consulting, tech tools,
+              messaging support, and more.
+            </p>
+            <a href="/organizational-development" class="inline-block border border-white/40 text-white text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-white hover:text-primary transition-colors">
+              Organizational Development
+            </a>
+          </div>
+        </div>
+
+        <!-- Networking -->
+        <div class="bg-primary rounded-2xl overflow-hidden shadow-lg group">
+          <img
+            src="/images/general/co-working-people-working-together-4-1-1.jpg"
+            alt="Peer networking event"
+            class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+          />
+          <div class="p-6 text-center">
+            <span class="inline-block border border-accent text-accent text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
+              Stay Connected with Peer Community
+            </span>
+            <p class="text-white/80 text-sm mb-5">
+              Join our biweekly Zoom calls, in-person mixers, or one of our special
+              monthly spaces for Peer conversation.
+            </p>
+            <a href="/networking" class="inline-block border border-white/40 text-white text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-white hover:text-primary transition-colors">
+              Networking
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Join — photo grid + text -->
+  <section class="py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Photo grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <img src="/images/general/Collage-8.png" alt="Community event booth" class="rounded-xl object-cover w-full h-56" loading="lazy" />
+          <img src="/images/general/image_50737921-2048x1536.jpg" alt="Community event" class="rounded-xl object-cover w-full h-56" loading="lazy" />
+          <img src="/images/general/Why-join-us.jpg" alt="Community gathering" class="rounded-xl object-cover w-full h-56" loading="lazy" />
+          <img src="/images/general/business-people-office-break-1.jpg" alt="People connecting" class="rounded-xl object-cover w-full h-56" loading="lazy" />
+        </div>
+        <!-- Text -->
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-primary leading-tight mb-6">
+            Why Join the <span class="text-accent">Network?</span>
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            San Antonio Peer Success is a collaborative effort. We all share a belief that
+            recovery is possible, and that we can work to make it more universal. Through
+            partnership, we make Peer Support more accessible to the people of San Antonio,
+            strengthening our city and improving the lives of the people we all care about.
+          </p>
+          <div class="bg-white rounded-xl p-5 flex items-start gap-4 shadow-sm">
+            <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Joining is free! We welcome like-minded organizations to reach out and connect
+              so we can promote your services and connect you to other partners and people
+              looking for support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources Teaser -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold text-primary mb-4">
+        Resources for the <span class="text-accent">Recovery Community</span>
+      </h2>
+      <p class="text-gray-600 max-w-2xl mx-auto mb-8">
+        Access mental health, substance abuse, reentry, and hospital resources across San Antonio
+        with our interactive map and directory.
+      </p>
+      <a
+        href="/resources"
+        class="inline-block bg-accent hover:bg-accent-dark text-white font-semibold px-8 py-3.5 rounded-full transition-colors"
+      >
+        Explore Resources
+      </a>
+    </div>
+  </section>
+</BaseLayout>
